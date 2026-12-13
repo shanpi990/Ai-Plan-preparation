@@ -52,6 +52,11 @@ def main():
             # 先把成功结果返回 JS，待桥接回调结束再销毁 WebView。
             threading.Timer(.35,self._window.destroy).start()
             return {'ok':True}
+        def has_component_manager(self):
+            return TASK == Path(os.environ.get('LOCALAPPDATA',''))/'AIPlanReviewOnline' and (TASK/'组件管理.exe').is_file()
+        def open_component_manager(self):
+            if self.has_component_manager():
+                os.startfile(str(TASK/'组件管理.exe'))
         def open_data_folder(self):
             os.startfile(str(TASK))
             return True

@@ -105,3 +105,16 @@ window.addEventListener('pywebviewready',()=>{
     button.onclick=()=>window.pywebview.api.open_data_folder();
     footer.appendChild(button);
 });
+
+window.addEventListener('pywebviewready', async () => {
+    const api = window.pywebview?.api;
+    const menu = document.querySelector('.more-menu');
+    if (!menu || !api?.has_component_manager || !await api.has_component_manager()) return;
+    const manage = document.createElement('button');
+    manage.textContent = '组件管理';
+    manage.onclick = () => {
+        menu.closest('details').open = false;
+        api.open_component_manager();
+    };
+    menu.appendChild(manage);
+});

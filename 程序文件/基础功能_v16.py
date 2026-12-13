@@ -103,6 +103,11 @@ def _render_pages(doc,raw,progress,cancelled):
     from tempfile import mkdtemp
     def check_cancel():
         if cancelled():raise ConversionCancelled('页面转换已停止，原有图像保持不变。')
+    if (TASK/'组件管理.exe').is_file() and (
+        not (ROOT/'native/poppler/Library/bin/pdftoppm.exe').is_file() or
+        (Path(doc['name']).suffix.lower()=='.docx' and not (ROOT/'native/LibreOffice/program/soffice.exe').is_file())
+    ):
+        raise ValueError('请先在「更多操作 → 组件管理」中安装文档转换组件，再重启客户端。')
     check_cancel();progress(phase='准备文件',completed=0,total=0)
     WORK.mkdir(parents=True,exist_ok=True)
     folder=Path(mkdtemp(prefix='页面图像_',dir=WORK))

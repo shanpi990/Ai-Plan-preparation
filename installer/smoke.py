@@ -17,23 +17,23 @@ def run(exe, *args):
 
 run(root / "施工方案AI审查.exe", "--verify-silent")
 print("安装清单校验通过")
-ocr = app / "读图引擎"
-event = json.loads(run(ocr / "运行库/python.exe", "-B", "-X", "utf8",
-                       ocr / "读图引擎.py", "selftest").splitlines()[-1])
-assert event["event"] == "done", event
-print("OCR", event["text"])
-
 with tempfile.TemporaryDirectory(dir=root / "运行数据") as tmp:
     folder = Path(tmp)
-    doc = root / "参考文件/SMW工法桩方案脱敏节选_v1.docx"
-    run(app / "native/LibreOffice/program/soffice.exe",
-        "-env:UserInstallation=" + (folder / "profile").as_uri(),
-        "--headless", "--convert-to", "pdf", "--outdir", folder, doc)
-    pdf = folder / doc.with_suffix(".pdf").name
-    run(app / "native/poppler/Library/bin/pdftoppm.exe", "-singlefile", "-png", "-r", "72",
-        pdf, folder / "preview")
-    assert (folder / "preview.png").read_bytes().startswith(b"\x89PNG")
-    print("DOCX → PDF → PNG 转换通过")
+    if '--core' not in sys.argv:
+        ocr = app / "读图引擎"
+        event = json.loads(run(ocr / "运行库/python.exe", "-B", "-X", "utf8",
+                           ocr / "读图引擎.py", "selftest").splitlines()[-1])
+        assert event["event"] == "done", event
+        print("OCR", event["text"])
+        doc = root / "参考文件/SMW工法桩方案脱敏节选_v1.docx"
+        run(app / "native/LibreOffice/program/soffice.exe",
+            "-env:UserInstallation=" + (folder / "profile").as_uri(),
+            "--headless", "--convert-to", "pdf", "--outdir", folder, doc)
+        pdf = folder / doc.with_suffix(".pdf").name
+        run(app / "native/poppler/Library/bin/pdftoppm.exe", "-singlefile", "-png", "-r", "72",
+            pdf, folder / "preview")
+        assert (folder / "preview.png").read_bytes().startswith(b"\x89PNG")
+        print("DOCX → PDF → PNG 转换通过")
 
     # 沿用桌面入口的全部初始化逻辑，仅隐藏窗口、读取页面结果并自动关闭。
     test = r'''

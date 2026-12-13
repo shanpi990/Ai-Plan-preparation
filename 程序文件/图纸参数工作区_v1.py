@@ -144,6 +144,8 @@ class Workspace:
 
     def probe(self):
         try:
+            if not (self.engine/'运行库/python.exe').is_file():
+                raise ValueError('缺少图纸 OCR。在线版请在「更多操作 → 组件管理」中安装后重启客户端。')
             self.extractor=runpy.run_path(str(self.engine/'图纸参数提取.py'))
             result=subprocess.run(self.command('selftest'),capture_output=True,encoding='utf8',timeout=90,creationflags=FLAGS)
             if result.returncode:raise ValueError(result.stdout[-400:] or result.stderr[-400:])
@@ -400,4 +402,3 @@ class Workspace:
             p=subprocess.run(self.command('crop','--pdf',pdf,'--page',page,'--bbox',','.join(map(str,box)),'--out',target),capture_output=True,encoding='utf8',creationflags=FLAGS,timeout=60)
             if p.returncode:raise ValueError('原图裁切失败：'+p.stdout[-300:])
         return dict(image='data:image/png;base64,'+base64.b64encode(target.read_bytes()).decode())
-

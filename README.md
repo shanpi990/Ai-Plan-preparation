@@ -2,21 +2,41 @@
 
 把审查意见放回施工方案原文中核对。选中一条问题，可以同时看到**问题描述、修改建议和引用段落**。想让编制人先看意见，可以导出 Word 批注版。需要直接改稿时，在整改对照表里逐项编辑、勾选，再导出带修订痕迹或直接替换的 Word。
 
-**[下载 Windows x64 安装包 v5.0.1](https://github.com/shanpi990/Ai-Plan-preparation/releases/download/v5.0.1/AI-Plan-Review-v5.0.1-Windows-x64-Setup.exe)** · [版本说明与 SHA-256](https://github.com/shanpi990/Ai-Plan-preparation/releases/tag/v5.0.1) · [从源码运行](#从源码运行) · [项目结构](#项目结构)
+**[下载在线安装版 v5.1.0](https://github.com/shanpi990/Ai-Plan-preparation/releases/download/v5.1.0/AI-Plan-Review-v5.1.0-Windows-x64-Online.exe)** · [离线安装版](https://github.com/shanpi990/Ai-Plan-preparation/releases/tag/v5.0.1) · [便携版](https://github.com/shanpi990/Ai-Plan-preparation/releases/tag/v5.0.0) · [从源码运行](#从源码运行) · [项目结构](#项目结构)
 
 ![AI 诊断的三栏视图。左侧筛选问题，中间查看建议及原文依据，右侧核对引用上下文](docs/images/review.png)
 
 *深基坑脱敏样例。选中 Q126 后，点击「查看上下文」可以检查被引用的句子和相邻段落。复核人可选择「需修改」「不采纳」或「需复核」，再保存复核记录。*
 
-## 安装与首次使用
+## Windows x64 下载与安装
 
-1. 在 Windows 10 / 11 x64 上运行上面的 `Setup.exe`。安装到当前用户的 `%LOCALAPPDATA%\AIPlanReview`，请为下载、解包和工作文件预留约 3 GB 空间。
-2. 从桌面或开始菜单打开「施工方案 AI 审查」。首次启动会加载深基坑样例，**查看历史记录和导出 Word 无需 API 密钥**。
-3. 在「AI诊断」向下滚动到问题列表，按类别或优先级筛选。选择「更多操作 → 导出审查意见批注版 Word」，在「审查结果」中打开生成的文档。
+| 版本 | 下载文件 | 适用场景 |
+| --- | --- | --- |
+| **[在线安装版 v5.1.0](https://github.com/shanpi990/Ai-Plan-preparation/releases/download/v5.1.0/AI-Plan-Review-v5.1.0-Windows-x64-Online.exe)** | `-Online.exe` · 2.38 MiB | 推荐。可访问 GitHub 时按需下载，之后可补装和修复组件。 |
+| [离线安装版 v5.0.1](https://github.com/shanpi990/Ai-Plan-preparation/releases/download/v5.0.1/AI-Plan-Review-v5.0.1-Windows-x64-Setup.exe) | `-Setup.exe` · 701 MiB | 内网或网络不稳定。一次下载完整环境，含 WebView2 离线安装程序。 |
+| [便携版 v5.0.0](https://github.com/shanpi990/Ai-Plan-preparation/releases/download/v5.0.0/AI-Plan-Review-v5.0.0-Windows-x64.zip) | `Windows-x64.zip` · 428 MiB | 保留旧版。完整解压到可写目录，再运行根目录的 EXE。电脑需已有 WebView2。 |
 
-安装包带有 Python、桌面界面、OCR 模型、LibreOffice、Poppler 和所需的 VC++ 运行库文件。缺少 WebView2 时，安装程序会调用随包的微软离线安装程序。客户端生成 Word 文件无需预装 Office，查看批注和修订建议使用支持这些功能的文档编辑器。
+安装版支持 Windows 10 / 11 x64。GitHub 的 **Download ZIP** 和 **Source code** 是源码包。在线版只需下载 `-Online.exe`，无需手动下载或解压 `.component` 文件。两个安装器都未做代码签名，可用 PowerShell 的 `Get-FileHash` 对照[在线版](https://github.com/shanpi990/Ai-Plan-preparation/releases/tag/v5.1.0)或[离线版](https://github.com/shanpi990/Ai-Plan-preparation/releases/tag/v5.0.1)的 SHA-256。
 
-> GitHub 的 **Code → Download ZIP** 和 **Source code** 只包含源码与样例。直接使用客户端请下载 Releases 中以 `-Setup.exe` 结尾的文件。安装包未做代码签名，可用 `Get-FileHash .\AI-Plan-Review-v5.0.1-Windows-x64-Setup.exe` 与同页的 `.sha256` 文件比对。
+### 在线版需要下载多少？
+
+安装器本身约 2.38 MiB。**只做 Word 审查、批注和整改，保留默认选项即可**，另需下载约 26.2 MiB。已安装的组件会先在本机校验。若缺少 WebView2，会单独从微软下载运行时，流量另计。
+
+![在线安装器显示必选环境、可选组件、WebView2 检测和预计下载大小](docs/images/online.png)
+
+| 组件 | 首次下载 | 何时需要 |
+| --- | ---: | --- |
+| 审查工作台与 Python 运行环境 | 25.3 MiB | 必选。包含 Word 批注和修订导出，无需预装 Python 或 Office。 |
+| 演示资料 | 0.9 MiB | 默认勾选。可离线体验下文的三个样例。 |
+| 图纸 OCR | 106.4 MiB | 需要识别 PDF 图纸中的扫描文字时勾选。 |
+| 文档转换 | 294.0 MiB | 需要将 Word 或 PDF 渲染为整页图片时勾选。 |
+
+在线版安装到 `%LOCALAPPDATA%\AIPlanReviewOnline`，离线版安装到 `%LOCALAPPDATA%\AIPlanReview`。两者各自保存资料。使用在线版时可从「AI诊断 → 更多操作 → 组件管理」或开始菜单打开管理器，**退出客户端后**再安装、修复或取消勾选 OCR 和文档转换组件。下载暂停后可重新运行同版本安装器继续。
+
+### 首次使用
+
+1. 安装完成后启动客户端。保留演示资料时默认打开深基坑样例，查看历史记录和导出 Word 无需 API 密钥。未安装演示资料时可直接导入自己的方案。
+2. 在「AI诊断」向下滚动到问题列表，按类别或优先级筛选。选择「更多操作 → 导出审查意见批注版 Word」，在「审查结果」中打开生成的文档。
 
 ## 用三个样例走完一次审查
 
@@ -72,7 +92,8 @@ Ai-Plan-preparation/
 ├─ 审查结果/                    导出的 Word 和项目参数 JSON
 ├─ 运行数据/                    运行时创建，存放日志、缓存和转换中间文件
 ├─ docs/images/                 README 的实机截图
-├─ installer/                   安装包构建、卸载规则和验证脚本
+├─ installer/                   离线安装包构建、卸载规则和验证脚本
+│  └─ online/                   在线安装器、组件拆分和下载测试
 └─ requirements.txt             源码启动所需的 Python 依赖
 ```
 
@@ -83,9 +104,9 @@ Ai-Plan-preparation/
 | 遇到的情况 | 处理方法 |
 | --- | --- |
 | 下载后找不到 EXE，或只复制了旧版 EXE | 直接下载上方安装包。旧版便携 ZIP 中的 EXE 依赖同级的整个 `程序文件` 目录。 |
-| 怀疑文件不完整、OCR 或转换失败 | 从开始菜单打开「施工方案 AI 审查 → 校验程序文件」。若提示缺失，查看安全软件隔离记录和磁盘空间，关闭客户端后重新运行安装包。 |
+| 怀疑文件不完整、OCR 或转换失败 | 在线版打开「组件管理」，勾选所需组件，点击「安装 / 修复」。只会下载缺失或校验失败的组件包。离线版可从开始菜单「校验程序文件」，再运行原安装包修复。 |
 | 窗口空白或启动失败 | 查看 `运行数据\客户端运行日志_v2.log`。若系统已有损坏的 WebView2，可从[微软下载页](https://developer.microsoft.com/microsoft-edge/webview2/)修复运行时。 |
-| 从 v5.0.0 便携版迁移 | 保留旧目录并备份。把自己的原件复制到新目录的 `参考文件`，再导入旧的审查 JSON。自行保存旧成果。安装程序不会自动搜索或删除旧版目录。 |
+| 从便携版或离线版迁移至在线版 | 保留旧目录并备份。把自己的原件复制到新目录的 `参考文件`，再导入旧的审查 JSON。自行保存旧成果。安装程序不会自动搜索或删除旧版目录。 |
 
 重装会更新程序文件，数据目录中已有的同名文件会保留。卸载可从 Windows「已安装的应用」进行，配置、参考文件、记录、成果、运行数据和共享的 WebView2 会保留。转交电脑前请另行处理这些资料和保存的模型凭据。
 
